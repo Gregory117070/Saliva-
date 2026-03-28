@@ -1,0 +1,277 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Odontología - Saliva 3D</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.app {
+    max-width:400px;
+    margin:auto;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+/* HEADER */
+.header {
+    background:#111;
+    padding:10px;
+    text-align:center;
+    font-weight:bold;
+}
+
+/* MENU */
+.menu {
+    display:flex;
+    justify-content:space-around;
+    background:#222;
+    padding:10px;
+}
+
+.menu button {
+    background:#444;
+    border:none;
+    color:white;
+    padding:8px;
+    border-radius:10px;
+}
+
+/* CONTENIDO */
+.content {
+    flex:1;
+    overflow:auto;
+    padding:15px;
+}
+
+/* TARJETAS 3D */
+.card {
+    background:#1e1e1e;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.5);
+    transform: perspective(1000px) rotateY(0deg);
+    transition:0.5s;
+}
+
+.card:hover {
+    transform: perspective(1000px) rotateY(10deg) scale(1.03);
+}
+
+/* QUIZ */
+.question {
+    margin-bottom:15px;
+}
+
+button.option {
+    display:block;
+    width:100%;
+    margin:5px 0;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#333;
+    color:white;
+}
+
+.correct { background:green !important; }
+.wrong { background:red !important; }
+
+/* TIP */
+.tip {
+    background:#00695c;
+    padding:10px;
+    border-radius:10px;
+    margin-top:10px;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="header">📱 Joe - Odontología 1er Año</div>
+
+<div class="menu">
+<button onclick="showSection('teoria')">📚 Teoría</button>
+<button onclick="showSection('quiz')">🧠 Quiz</button>
+</div>
+
+<div class="content" id="content">
+
+<!-- TEORIA -->
+<div id="teoria">
+
+<div class="card">
+<h3>Ecuación Henderson-Hasselbalch</h3>
+<p>Se utiliza para calcular el pH en soluciones amortiguadoras.</p>
+
+<div class="tip">TIP: Máxima capacidad buffer cuando pH = pKa</div>
+</div>
+
+<div class="card">
+<h3>Sistema Buffer</h3>
+<p>Compuesto por ácido débil y su base conjugada.</p>
+<p>Neutraliza ácidos y bases para mantener el pH.</p>
+
+<div class="tip">TIP: Si agregas ácido → actúa la base del buffer</div>
+</div>
+
+<div class="card">
+<h3>Valores de pH</h3>
+<p>Sangre: 7.35 - 7.45</p>
+<p>Saliva: 6.7 - 7.5</p>
+
+<div class="tip">TIP: La saliva cambia según dieta y estimulación</div>
+</div>
+
+<div class="card">
+<h3>Homeostasis</h3>
+<p>El cuerpo mantiene el pH usando respiración, riñón y saliva.</p>
+
+<div class="tip">TIP: La sangre se mantiene constante sacrificando otros fluidos</div>
+</div>
+
+<div class="card">
+<h3>Trastornos</h3>
+<p>Acidemia: pH bajo</p>
+<p>Alcalemia: pH alto</p>
+
+<div class="tip">TIP: Puede haber acidosis sin acidemia (compensación)</div>
+</div>
+
+<div class="card">
+<h3>Origen de la Saliva</h3>
+<p>Glándulas mayores: parótida, sublingual, submaxilar</p>
+<p>Glándulas menores: labiales, linguales, etc.</p>
+
+<div class="tip">TIP: La saliva incluye alimentos, bacterias y secreciones</div>
+</div>
+
+<div class="card">
+<h3>Flujo Salival</h3>
+<p>No estimulada: 0.3 - 0.4 ml/min</p>
+<p>Estimulada: 1 - 2 ml/min</p>
+
+<div class="tip">TIP: Disminuye en sueño y deshidratación</div>
+</div>
+
+<div class="card">
+<h3>Composición</h3>
+<p>Contiene proteínas, enzimas, electrolitos e inmunoglobulinas.</p>
+
+<div class="tip">TIP: Es herramienta diagnóstica no invasiva</div>
+</div>
+
+<div class="card">
+<h3>Funciones</h3>
+<p>Digestión, protección, lubricación, buffer.</p>
+
+<div class="tip">TIP: Fundamental para remineralización dental</div>
+</div>
+
+<div class="card">
+<h3>Buffers Salivales</h3>
+<p>Bicarbonato → saliva estimulada</p>
+<p>Fosfato → saliva en reposo</p>
+
+<div class="tip">TIP: Fosfato es clave en pH fisiológico</div>
+</div>
+
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" style="display:none">
+
+<div class="card">
+<h3>Pregunta 1</h3>
+<p>¿Cuándo un buffer tiene máxima capacidad?</p>
+
+<button class="option" onclick="check(this,true)">Cuando pH = pKa</button>
+<button class="option" onclick="check(this,false)">Cuando pH es ácido</button>
+<button class="option" onclick="check(this,false)">Cuando pH es básico</button>
+
+<div class="tip">Se da cuando las concentraciones son iguales</div>
+</div>
+
+<div class="card">
+<h3>Pregunta 2</h3>
+<p>¿Principal buffer en saliva estimulada?</p>
+
+<button class="option" onclick="check(this,true)">Bicarbonato</button>
+<button class="option" onclick="check(this,false)">Fosfato</button>
+<button class="option" onclick="check(this,false)">Proteínas</button>
+
+<div class="tip">Aumenta con flujo salival</div>
+</div>
+
+<div class="card">
+<h3>Pregunta 3</h3>
+<p>¿pH normal de la sangre?</p>
+
+<button class="option" onclick="check(this,true)">7.35 - 7.45</button>
+<button class="option" onclick="check(this,false)">6.0</button>
+<button class="option" onclick="check(this,false)">8.5</button>
+
+<div class="tip">Pequeños cambios pueden ser peligrosos</div>
+</div>
+
+<div class="card">
+<h3>Pregunta 4</h3>
+<p>¿Qué es xerostomía?</p>
+
+<button class="option" onclick="check(this,true)">Boca seca</button>
+<button class="option" onclick="check(this,false)">Exceso de saliva</button>
+<button class="option" onclick="check(this,false)">Dolor dental</button>
+
+<div class="tip">Relacionado con baja producción salival</div>
+</div>
+
+<div class="card">
+<h3>Pregunta 5</h3>
+<p>¿Qué enzima forma ácido carbónico?</p>
+
+<button class="option" onclick="check(this,true)">Anhidrasa carbónica</button>
+<button class="option" onclick="check(this,false)">Amilasa</button>
+<button class="option" onclick="check(this,false)">Pepsina</button>
+
+<div class="tip">Clave en regulación del pH</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+function showSection(section){
+    document.getElementById("teoria").style.display="none";
+    document.getElementById("quiz").style.display="none";
+    document.getElementById(section).style.display="block";
+}
+
+function check(btn, correct){
+    if(correct){
+        btn.classList.add("correct");
+    } else {
+        btn.classList.add("wrong");
+    }
+}
+</script>
+
+</body>
+</html>
